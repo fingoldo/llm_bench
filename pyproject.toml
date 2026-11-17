@@ -94,7 +94,7 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
-addopts = "-v --tb=short --strict-markers -ra -p no:randomly"
+addopts = "-v --tb=short --strict-markers -ra -p no:randomly --durations=200 -p no:cacheprovider"
 asyncio_mode = "auto"
 markers = [
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
