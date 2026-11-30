@@ -134,7 +134,7 @@ def _collect_async_optional_methods(root: Path) -> set[str]:
         try:
             src = path.read_text(encoding="utf-8")
             tree = ast.parse(src, filename=str(path))
-        except SyntaxError:
+        except SyntaxError:  # best-effort: an unparsable file holds no Protocol class; the syntax-validity meta tests fail on it
             continue
         for node in ast.walk(tree):
             if not isinstance(node, ast.ClassDef) or not _is_protocol_class(node):

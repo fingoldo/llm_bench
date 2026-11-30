@@ -450,6 +450,7 @@ class FileStorage:
             # even after the resume-cache index had already moved on to
             # the successful retry (audit: 01-High, reproduced).
             by_key: dict[tuple[str, str, str, str], RunRow] = {}
+            unparseable = 0
             try:
                 with open(results_path, "rb") as f:
                     for raw in f:
@@ -458,6 +459,7 @@ class FileStorage:
                         try:
                             d = orjson.loads(raw)
                         except orjson.JSONDecodeError:
+                            unparseable += 1
                             continue
                         row = _dict_to_row(d)
                         # Post-hoc filter: `stage` narrows the RETURNED
@@ -480,6 +482,8 @@ class FileStorage:
             except FileNotFoundError as exc:
                 logger.debug("query_rows: results file not found, returning no rows (%s)", type(exc).__name__)
                 return []
+            if unparseable:
+                logger.warning("query_rows: skipped %d unparseable line(s) in %s (JSONDecodeError)", unparseable, results_path)
             return list(by_key.values())
 
         # Blocking read runs off the event loop (audit: 04-High — this

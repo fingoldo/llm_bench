@@ -62,7 +62,7 @@ dev = [
     "hypothesis>=6.0",
     "pre-commit>=3.0",
     "detect-secrets>=1.5",
-    "py-ci-shared @ git+https://github.com/fingoldo/py-ci-shared.git@6cde3dc7ea7d8b36fb8273a5acb9dc96cf70caa5",  # v1.23.12
+    "py-ci-shared @ git+https://github.com/fingoldo/py-ci-shared.git@74a89df331e3c8b5efba17dd2e31ca78dc855e2d",  # v1.23.19
     # The 6 hygiene tools .pre-commit-config.yaml's *-blocking hooks invoke via
     # `python -m <tool>` (zizmor excepted -- it runs standalone via `uvx zizmor .`,
     # needing no persistent install). Declared here so both the local pre-commit
@@ -295,7 +295,6 @@ enable = [
     "drifted_duplicate_literals",
     "duplicate_test_body",
     "env_write_restore",
-    "guard_without_fixture",
     "hardcoded_seed_in_library",
     "id_keyed_cache_validates_identity",
     "import_side_effects",
@@ -330,6 +329,11 @@ enable = [
     "ci_default_branch_never_cancelled",
     "workflow_runner_labels",
 ]
+
+# This repository has no tool/check* guard scripts, so the gate's corpus is empty by design; the floor stays at 0
+# and the gate starts reporting the moment one appears.
+[tool.py_ci_shared.gates.guard_without_fixture]
+min_files = 0
 
 [tool.py_ci_shared.gates.import_cycles]
 src_root = "src"

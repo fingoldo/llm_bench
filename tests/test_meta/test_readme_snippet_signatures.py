@@ -240,8 +240,8 @@ def _scan_snippet(start_line: int, source: str, label: str) -> list[str]:
             continue
         try:
             sig = inspect.signature(target)
-        except (TypeError, ValueError):
-            continue  # builtins / C-implemented callables with no introspectable signature
+        except (TypeError, ValueError):  # best-effort: builtins / C-implemented callables with no introspectable signature
+            continue
 
         if kind == "instance_method":
             params = list(sig.parameters.values())

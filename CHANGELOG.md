@@ -6,6 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 ## [Unreleased]
 
 ### Changed
+- py-ci-shared pin moved from v1.23.12 to v1.23.19 (74a89df): v1.23.19 reads through the host gate lock wrapper, so `gate_integrity` no longer
+  reports the lock-wrapped `llm_bench-tests` hook's `-m not live` declaration as stale. `guard_without_fixture` is configured with `min_files = 0`
+  (the repo has no `tool/check*` guards). `FileStorage.query_rows` logs one WARNING with the count of unparseable results lines it skips; two meta
+  tests mark their deliberate SyntaxError / signature skips `# best-effort:` for the fail-open-handler rule that flags a gate-named function swallowing an error.
 - `PostgresStorage.initialize` no longer puts the driver's exception text in the connect-failure message (libpq can echo the connection string);
   the message carries the exception type and SQLSTATE only.
 - py-ci-shared pinned to e13229e (1.23.8) with 50 more gates enabled in `[tool.py_ci_shared]`; CI workflows pin runner images, cancel only pull-request
