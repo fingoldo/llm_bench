@@ -62,7 +62,7 @@ dev = [
     "hypothesis>=6.0",
     "pre-commit>=3.0",
     "detect-secrets>=1.5",
-    "py-ci-shared @ git+https://github.com/fingoldo/py-ci-shared.git@74a89df331e3c8b5efba17dd2e31ca78dc855e2d",  # v1.23.19
+    "py-ci-shared @ git+https://github.com/fingoldo/py-ci-shared.git@5a0291c6b1679080dd94a8bcc3c2fd5d2350d55e",  # v1.23.20
     # The 6 hygiene tools .pre-commit-config.yaml's *-blocking hooks invoke via
     # `python -m <tool>` (zizmor excepted -- it runs standalone via `uvx zizmor .`,
     # needing no persistent install). Declared here so both the local pre-commit

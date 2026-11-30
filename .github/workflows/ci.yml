@@ -85,7 +85,7 @@ jobs:
       # gate runs ruff, which needs $PY_CI_SHARED_DIR (see the lint and meta jobs).
       - name: Resolve PY_CI_SHARED_DIR
         run: |
-          uv pip install --system "py-ci-shared @ git+https://github.com/fingoldo/py-ci-shared.git@74a89df331e3c8b5efba17dd2e31ca78dc855e2d"  # v1.23.19
+          uv pip install --system "py-ci-shared @ git+https://github.com/fingoldo/py-ci-shared.git@5a0291c6b1679080dd94a8bcc3c2fd5d2350d55e"  # v1.23.20
           d=$(dirname "$(dirname "$(py-ci-shared config-path ruff-base)")")
           echo "PY_CI_SHARED_DIR=$d" >> "$GITHUB_ENV"
 
@@ -127,7 +127,7 @@ jobs:
       - name: Resolve PY_CI_SHARED_DIR
         run: |
           # py-ci-shared master, version 1.22.12
-          uv pip install --system "py-ci-shared @ git+https://github.com/fingoldo/py-ci-shared.git@74a89df331e3c8b5efba17dd2e31ca78dc855e2d"  # v1.23.19
+          uv pip install --system "py-ci-shared @ git+https://github.com/fingoldo/py-ci-shared.git@5a0291c6b1679080dd94a8bcc3c2fd5d2350d55e"  # v1.23.20
           d=$(dirname "$(dirname "$(py-ci-shared config-path ruff-base)")")
           echo "PY_CI_SHARED_DIR=$d" >> "$GITHUB_ENV"
 
@@ -253,7 +253,7 @@ jobs:
       # lint job resolves it too; without this step the meta job fails with "environment variable not found".
       - name: Resolve PY_CI_SHARED_DIR
         run: |
-          uv pip install --system "py-ci-shared @ git+https://github.com/fingoldo/py-ci-shared.git@74a89df331e3c8b5efba17dd2e31ca78dc855e2d"  # v1.23.19
+          uv pip install --system "py-ci-shared @ git+https://github.com/fingoldo/py-ci-shared.git@5a0291c6b1679080dd94a8bcc3c2fd5d2350d55e"  # v1.23.20
           d=$(dirname "$(dirname "$(py-ci-shared config-path ruff-base)")")
           echo "PY_CI_SHARED_DIR=$d" >> "$GITHUB_ENV"
 
@@ -271,7 +271,7 @@ jobs:
     name: lint + security (shared, blocking)
     permissions:
       contents: read
-    uses: fingoldo/py-ci-shared/.github/workflows/lint-blocking.yml@74a89df331e3c8b5efba17dd2e31ca78dc855e2d  # v1.23.19
+    uses: fingoldo/py-ci-shared/.github/workflows/lint-blocking.yml@5a0291c6b1679080dd94a8bcc3c2fd5d2350d55e  # v1.23.20
     with:
       source-path: src/llm_bench
       codespell-paths: src/llm_bench README.md
